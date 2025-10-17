@@ -6,23 +6,53 @@ This suite tests the first post HTTPBin API:
 ## Setup
 
 ### 1️⃣ Run via Docker Compose (Recommended)
-```bash
-docker-compose up
-```
-- Starts HTTPBin on http://localhost:8080
-- Runs JMeter performance tests
-- Generates HTML report in `report-html/index.html`
+
+ Prerequisites
+- Docker installed and running
+- Project folder structured like this:
+
+This will:
+- Launch the JMeter container
+- Execute the test plan in non-GUI mode
+- Save results to jmeter/results/results.jtl
+📊 View Results
+- Open results.jtl in JMeter GUI for visual analysis
+- Or convert to CSV and import into Power BI or Excel for custom dashboards
+🧹 Clean Up
+docker-compose down
 
 ### 2️⃣ Run JMeter GUI (Optional)
-- Open `PostBin_Test.jmx` in JMeter GUI
-- Adjust Thread Group for user count & duration
-- Run test and view results
+
+- Java 8 or higher installed
+•	Apache JMeter downloaded from https://jmeter.apache.org/download_jmeter.cgi
 
 ## Results & Reports
-- Raw results: `results/results.jtl`
-- HTML report: `report-html/index.html`
 
-# Tool Choosen
+After running the test via Docker Compose, results are saved to:
+httpbin-jmeter-suite/jmeter/results/results.jtl
+
+📈 How to Analyze the Results
+🧪 Option 1: JMeter GUI
+- Open JMeter GUI
+- Go to File → Open and load your test-plan.jmx
+- Add a listener (e.g., Aggregate Report, View Results Tree, or Summary Report)
+- Load the .jtl file via the listener to visualize:
+- Average response time
+- Min/Max response time
+- Throughput (requests/sec)
+- Error % and response codes
+- Latency and percentiles (90%, 95%, 99%)
+
+📊 Option 2: Convert to CSV for Power BI / Excel
+- Open results.jtl in a text editor or Excel
+- Save as .csv if needed
+- Import into Power BI or Excel
+- Create dashboards to visualize:
+- Response time trends over time
+- Error distribution
+- Load vs. performance correlation
+
+  # Tool Choosen
  - Jmeter - This is open source and suitable for all kind of performance testing
 
 # Approach:
@@ -31,22 +61,3 @@ docker-compose up
 
 Reviewed NFRs (Non-Functional Requirements) such as expected user load, peak load, response time SLAs, and system architecture.
 
-Identified key business transactions that are critical to application performance (e.g., login, search, checkout, report generation).
-
-# Workload Modeling:
-
-Determined the number of concurrent users, test duration, and ramp-up/ramp-down patterns based on production or expected traffic data.
-
-Distributed users across different transactions according to real-world usage percentages.
-
-# Test Scenario Design:
-
-Created distinct scenarios for different types of performance tests:
-
-Load Test: Validate system behavior under expected load.
-
-Stress Test: Identify system breaking point by gradually increasing load.
-
-Endurance (Soak) Test: Validate stability and memory leaks over extended duration.
-
-Spike Test: Measure system recovery from sudden load spikes.
